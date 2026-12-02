@@ -219,7 +219,7 @@ export function Envelope({ onOpen }: { onOpen: () => void }) {
   return (
     <motion.div
       ref={overlayRef}
-      className="fixed inset-0 z-[210] flex flex-col items-center justify-center overflow-hidden bg-[#0b0a0d] text-[#f5f1e8]"
+      className="fixed inset-0 z-[210] flex flex-col items-center justify-center overflow-hidden bg-[#0b0a0d] text-[#f5f1e8] grayscale"
       animate={{ opacity: stage === "fade" ? 0 : 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       style={{ pointerEvents: zooming ? "none" : "auto" }}

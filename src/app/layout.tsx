@@ -58,9 +58,25 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${reggaeOne.variable} h-full antialiased`}
     >
-      <body className="grain min-h-full flex flex-col">{children}</body>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { const saved = localStorage.getItem("theme"); const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; document.documentElement.classList.toggle("dark", dark); } catch { document.documentElement.classList.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches); }`,
+          }}
+        />
+      </head>
+      <body className="grain min-h-full flex flex-col">
+        <svg aria-hidden="true" className="pointer-events-none fixed h-0 w-0" focusable="false">
+          <filter id="theme-ink-warp" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" />
+            <feDisplacementMap in="SourceGraphic" scale="34" />
+          </filter>
+        </svg>
+        {children}
+      </body>
     </html>
   );
 }

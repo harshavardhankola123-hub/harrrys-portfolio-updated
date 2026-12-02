@@ -95,8 +95,8 @@ function ScrollProgress() {
       className="fixed inset-x-0 top-0 z-[230] h-[2px] origin-left"
       style={{
         scaleX: scrollYProgress,
-        background: "linear-gradient(90deg, #ff3b1f 0%, #ff8c42 50%, #ff3b1f 100%)",
-        boxShadow: "0 0 16px rgba(255,59,31,0.9)",
+        background: "linear-gradient(90deg, var(--color-muted-foreground), var(--color-foreground), var(--color-muted-foreground))",
+        boxShadow: "0 0 16px var(--color-border)",
       }}
     />
   );
@@ -460,7 +460,9 @@ function ThemeToggle() {
 
   return (
     <motion.button
-      onClick={toggle}
+      onClick={(event) => toggle(event)}
+      type="button"
+      aria-pressed={isDark}
       whileHover={{ scale: 1.12 }}
       whileTap={{ scale: 0.9 }}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
