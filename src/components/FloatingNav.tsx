@@ -116,7 +116,9 @@ export function FloatingNav() {
               <motion.button
                 whileHover={{ scale: 1.15, y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                onClick={toggleTheme}
+                onClick={(event) => toggleTheme(event)}
+                type="button"
+                aria-pressed={isDark}
                 title={isDark ? "Switch to light mode" : "Switch to dark mode"}
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
                 className="flex items-center justify-center h-7 w-7 rounded-full hover:bg-foreground/10 text-accent transition-colors relative overflow-hidden"

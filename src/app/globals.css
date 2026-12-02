@@ -22,31 +22,33 @@
 }
 
 :root {
-  --background: oklch(0.97 0.005 90);
-  --foreground: oklch(0.12 0.01 90);
-  --ink: oklch(0.08 0.005 90);
-  --paper: oklch(0.97 0.005 90);
-  --accent: oklch(0.68 0.22 25);
-  --accent-foreground: oklch(0.97 0.005 90);
-  --signal: oklch(0.85 0.18 95);
-  --muted: oklch(0.88 0.01 90);
-  --muted-foreground: oklch(0.45 0.01 90);
-  --border: oklch(0.12 0.01 90 / 0.15);
-  --grid: oklch(0.12 0.01 90 / 0.08);
+  color-scheme: light;
+  --background: #f7f7f5;
+  --foreground: #141414;
+  --ink: #080808;
+  --paper: #f7f7f5;
+  --accent: #171717;
+  --accent-foreground: #f7f7f5;
+  --signal: #b8b8b4;
+  --muted: #e9e9e6;
+  --muted-foreground: #686864;
+  --border: rgb(20 20 20 / 14%);
+  --grid: rgb(20 20 20 / 7%);
 }
 
 .dark {
-  --background: oklch(0.08 0.005 90);
-  --foreground: oklch(0.97 0.005 90);
-  --ink: oklch(0.97 0.005 90);
-  --paper: oklch(0.08 0.005 90);
-  --accent: oklch(0.7 0.22 25);
-  --accent-foreground: oklch(0.08 0);
-  --signal: oklch(0.85 0.18 95);
-  --muted: oklch(0.18 0.01 90);
-  --muted-foreground: oklch(0.65 0.01 90);
-  --border: oklch(0.97 0.005 90 / 0.15);
-  --grid: oklch(0.97 0.005 90 / 0.08);
+  color-scheme: dark;
+  --background: #080808;
+  --foreground: #f1f1ef;
+  --ink: #f1f1ef;
+  --paper: #080808;
+  --accent: #ededeb;
+  --accent-foreground: #080808;
+  --signal: #a7a7a2;
+  --muted: #191919;
+  --muted-foreground: #a1a19d;
+  --border: rgb(241 241 239 / 15%);
+  --grid: rgb(241 241 239 / 7%);
 }
 
 @layer base {
@@ -102,6 +104,16 @@
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  filter: url(#theme-ink-warp);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    filter: none;
+  }
 }
 
 /* Envelope intro: petals drifting down the backdrop */
@@ -174,7 +186,7 @@
   
   /* Projection light */
 .projection {
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.85 0.18 95 / 0.25), transparent 60%);
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgb(255 255 255 / 7%), transparent 60%);
 }
 
 .text-stroke {

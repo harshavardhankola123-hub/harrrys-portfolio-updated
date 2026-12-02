@@ -63,7 +63,7 @@ export function KineticCanvas() {
     // Particle setup
     const particleCount = Math.min(60, Math.floor((width * height) / 20000));
     const particles: Particle[] = [];
-    const colors = ["#ff3b1f", "#ff8c42", "#8ccfc9", "#8a8a8a"];
+    const colors = ["#161616", "#555550", "#8a8a84", "#b8b8b2"];
 
     for (let i = 0; i < particleCount; i++) {
       const size = Math.random() * 2.2 + 1;
